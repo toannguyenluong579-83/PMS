@@ -9,7 +9,7 @@ RUN npm ci --no-audit --no-fund
 # Copy application source (filtered by .dockerignore)
 COPY . .
 
-# Build frontend + PWA bundle, then remove devDependencies to keep image small
+# Build frontend + PWA + bundle server.mjs (pure JS, zero runtime TS transform), then prune devDependencies
 RUN npm run build && npm prune --omit=dev
 
 ENV NODE_ENV=production
@@ -17,4 +17,4 @@ ENV PORT=3000
 
 EXPOSE 3000
 
-CMD ["npm", "start"]
+CMD ["node", "server.mjs"]
