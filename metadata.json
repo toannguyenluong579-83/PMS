@@ -1,0 +1,6 @@
+{
+  "name": "PMS – Quản trị đầu tư & dự án",
+  "description": "Nền tảng quản trị đầu tư và dự án xây dựng chạy song song máy tính & di động, đồng bộ hóa thời gian thực qua Google Drive, mã hóa đầu cuối ngoại tuyến, phân loại tài liệu AI và tìm kiếm ngữ cảnh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
