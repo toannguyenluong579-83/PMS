@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PMS – Quản trị đầu tư và dự án</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#eef0ed;--sf:#fff;--tx:#1d2733;--mu:#64707d;--ln:#d9ddd8;--ac:#0b6b63;--ac2:#e6f1ef;--g:#2e9d5b;--y:#d9a100;--r:#c8372d;--sb:#16212b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--sf:#18222b;--tx:#e6ebef;--mu:#93a0ac;--ln:#2a3540;--ac:#3fb6a8;--ac2:#17302f;--sb:#0a0f14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--sf:#18222b;--tx:#e6ebef;--mu:#93a0ac;--ln:#2a3540;--ac:#3fb6a8;--ac2:#17302f;--sb:#0a0f14;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--sb);color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px}
+header b{font-size:16px}nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#c5d0d8;text-decoration:none;padding:6px 11px;border-radius:6px}nav a.on{background:var(--ac);color:#fff}
+header label{margin-left:auto;font-size:12px;color:#c5d0d8;display:flex;gap:6px;align-items:center}
+select,input,textarea,button{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:6px 8px;max-width:100%}
+button{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac)}button.s{background:var(--sf);color:var(--tx);border-color:var(--ln)}button.d{background:var(--r);border-color:var(--r)}
+:focus-visible{outline:2px solid var(--y);outline-offset:1px}
+main{padding:16px;max-width:1240px;margin:auto}
+h2{margin:0 0 12px;font-size:18px}h3{margin:16px 0 8px;font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px 12px}.k b{display:block;font-size:21px}.k span{color:var(--mu);font-size:12px}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:12px;margin-bottom:14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:600px}th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:middle}th{color:var(--mu);font-weight:500;font-size:12px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.G{background:var(--g)}.Y{background:var(--y)}.R{background:var(--r)}
+.bar{height:8px;background:var(--ln);border-radius:4px;position:relative;min-width:100px}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ac)}.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tx)}.bar i.a{opacity:.35}.bar i.b{opacity:.65}
+.al{padding:7px 10px;border-left:4px solid var(--y);background:var(--ac2);margin-bottom:6px;border-radius:0 6px 6px 0}.al.R{border-color:var(--r)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--ac2);color:var(--ac);white-space:nowrap}.tag.R{background:var(--r);color:#fff}.tag.Y{background:var(--y);color:#222}.tag.G{background:var(--g);color:#fff}
+.tabs{display:flex;gap:4px;margin:12px 0;border-bottom:1px solid var(--ln)}.tabs a{padding:7px 14px;text-decoration:none;color:var(--mu);border-bottom:3px solid transparent}.tabs a.on{color:var(--ac);border-color:var(--ac);font-weight:600}
+.gt{min-width:720px}.gr{display:grid;grid-template-columns:150px 1fr;align-items:center;border-bottom:1px solid var(--ln);min-height:34px}
+.gb{position:relative;height:26px;background:repeating-linear-gradient(90deg,transparent 0 calc(8.333% - 1px),var(--ln) calc(8.333% - 1px) 8.333%)}
+.gb i{position:absolute;top:3px;height:8px;border-radius:3px;background:#8aa2b3}.gb em{position:absolute;top:14px;height:8px;border-radius:3px;background:var(--ac)}.gb em.L{background:var(--r)}
+.td{position:absolute;top:0;bottom:0;width:2px;background:var(--r);z-index:2}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.fm{display:grid;gap:8px}.fm label{display:grid;gap:2px;font-size:12px;color:var(--mu)}.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.st{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}.st span{font-size:11px;padding:0 7px;border-radius:9px;background:var(--ln);color:var(--mu)}.st .dn{background:var(--g);color:#fff}.st .cu{background:var(--y);color:#222;font-weight:600}
+.hm{display:inline-block;min-width:26px;text-align:center;border-radius:5px;padding:1px 6px;font-weight:600}
+small{color:var(--mu)}
+#pv{position:fixed;inset:0;z-index:50;background:#fff;color:#000;overflow:auto;padding:16px;font:14px/1.6 "Times New Roman",serif}#pv[hidden]{display:none}
+#pv .pg{max-width:780px;margin:12px auto}#pv h2{text-align:center;font-size:18px;margin:14px 0 2px}#pv .c{text-align:center}
+#pv table{min-width:0;margin:10px 0}#pv td{border:1px solid #999;padding:5px 8px;vertical-align:top;color:#000}#pv td.l{width:30%;font-weight:600}#pv td.sg{text-align:center;border:0}#pv .sl{height:56px}#pv small{color:#444}#pv button.s{background:#fff;color:#000;border-color:#999}
+@media print{header,main{display:none!important}#pv{position:static;padding:0;overflow:visible}.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<header><b>PMS · Quản trị đầu tư</b>
+<nav id="nav"><a href="#dash">Tổng quan</a><a href="#proj">Dự án</a><a href="#forms">Hồ sơ &amp; phê duyệt</a><a href="#log">Nhật ký</a><a href="#risk">Rủi ro &amp; phát sinh</a><a href="#users">Người dùng</a></nav>
+<label>Tài khoản <select id="me"></select></label></header>
+<main id="app"></main>
+<div id="pv" hidden></div>
+<script>
+const TODAY=new Date("2026-11-16"),D=864e5,R={E:"Kỹ sư hiện trường",G:"Giám sát",D:"Giám đốc dự án",I:"Giám đốc đầu tư",K:"Kế toán"};
+const GR=["Thông tin chung","Bàn giao mặt bằng & mốc","Vật liệu & thí nghiệm","Nghiệm thu xây dựng","Chạy thử & hoàn thành","Thay đổi thiết kế","","Hồ sơ hoàn công","Đệ trình phê duyệt","Thanh toán & báo cáo"];
+const CAT={};`0|0.1|Thông tin chung dự án|D
+0|0.2|Tờ bìa hồ sơ|G
+1|1.1|Bàn giao mốc giới ngoài hiện trường|GD
+1|1.3|Biên bản bàn giao mốc định vị|GD
+1|1.5|Biên bản bàn giao mặt bằng|GDI
+1|1.6|Biên bản kiểm tra máy móc thiết bị thi công|G
+2|2.1|Biên bản lấy mẫu thí nghiệm hiện trường|G
+2|2.2|Biên bản giao nhận mẫu thí nghiệm|G
+2|2.3.1|Phiếu yêu cầu nghiệm thu vật liệu|G
+2|2.3|Biên bản nghiệm thu vật liệu trước khi sử dụng|GD
+3|3.1|Checklist (phần thô XD1/XD2, hoàn thiện XD3, M&E, ép cọc)|G
+3|3.2.2|Phiếu yêu cầu nghiệm thu công việc xây dựng|G
+3|3.2|Biên bản nghiệm thu công việc xây dựng|GD
+3|3.3.1|Phiếu yêu cầu nghiệm thu lắp đặt tĩnh thiết bị|G
+3|3.3|Biên bản nghiệm thu lắp đặt tĩnh thiết bị|GD
+3|3.4.1|Phiếu yêu cầu nghiệm thu bộ phận, giai đoạn thi công|GD
+4|4.1.1|Phiếu yêu cầu chạy thử liên động không tải|G
+4|4.1|Biên bản nghiệm thu chạy thử không tải|GD
+4|4.2.1|Phiếu yêu cầu chạy thử liên động có tải|G
+4|4.2|Biên bản nghiệm thu chạy thử có tải|GD
+4|4.3.1|Phiếu yêu cầu nghiệm thu hoàn thành hạng mục|G
+4|4.3|Biên bản nghiệm thu hoàn thành hạng mục đưa vào sử dụng|GDI
+5|5|Bảng kê thay đổi so với thiết kế đã duyệt|GDI
+7|7.1|Bìa bản vẽ hoàn công, sơ họa hoàn công|GD
+7|7.3|Dấu hoàn công mực xanh|G
+7|7.4|Bìa quy trình thi công lắp dựng, shop|GD
+8|8.1|Đệ trình phê duyệt vật liệu|GD
+8|8.2|Đệ trình bản vẽ triển khai, quy trình kỹ thuật thi công|GD
+8|8.3|Đệ trình phê duyệt shop|GD
+8|8.4|Đệ trình phê duyệt khác|GD
+9|9.1|Đề nghị thanh toán|GDKI
+9|9.2|Báo cáo tiến độ tuần|D`.split("\n").forEach(l=>{const[g,c,n,ch]=l.split("|");CAT[c]={g:+g,n,ch}});
+const PH=[["Pháp lý",0,90],["Thiết kế",31,89],["Đấu thầu",104,47],["Thi công móng",151,61],["Thi công phần thân",212,150],["Nghiệm thu, bàn giao",350,30]];
+const P0=[["DA001","Nhà ở xã hội Hòa Xuân","2026-01-01",500,300,280,100,80,520,[100,100,100,100,45,0],[0,31,10,15]],
+["DA002","Khu đô thị Sông Hàn","2026-02-01",1200,800,760,300,260,1190,[100,100,100,100,50,0],[0,5,0,3]],
+["DA003","Nhà máy xử lý chất thải","2026-03-01",350,220,200,150,140,330,[100,100,100,100,85,0],[0,0,0,0]],
+["DA004","Hạ tầng kỹ thuật KCN","2026-05-01",180,120,110,40,30,175,[100,100,60,10,0,0],[10,20]],
+["DA005","Nhà xưởng Khu công nghiệp","2026-04-01",260,170,160,90,85,250,[100,100,100,100,60,0],[0,0,0,0]]];
+const iso=d=>d.toISOString().slice(0,10),add=(s,n)=>iso(new Date(+new Date(s)+n*D)),dd=s=>Math.round((TODAY-new Date(s))/D),fmt=s=>s.split("-").reverse().join("/"),cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const U0=[["Nguyễn Hoàng Anh","I",[]],["Nguyễn Văn A","D",["DA001","DA005"]],["Trần Thị B","D",["DA002"]],["Lê Văn C","D",["DA003"]],["Phạm Thị D","D",["DA004"]],["Vũ Quang H","G",["DA001","DA002"]],["Đặng Thu I","G",["DA003","DA004","DA005"]],["Minh","E",["DA001","DA005"]],["Hà","E",["DA002","DA004"]],["Long","E",["DA003"]],["Bùi Lan K","K",[]]];
+const F0=[["3.2","DA001","Nghiệm thu cốt thép sàn tầng 8","Tầng 8, trục A–F",4,0,"Đạt",-9],["9.1","DA001","Thanh toán đợt 3 – thi công phần thân","",3,20,"",-5],["2.3","DA001","Nghiệm thu thép D20 đợt 12","Kho công trường",2,0,"Đạt",-1],["8.1","DA002","Đệ trình gạch ốp lát khu A","",2,0,"",-6],["4.3.1","DA003","Yêu cầu nghiệm thu hạng mục bể xử lý","Bể số 2",1,0,"",-2],["5","DA004","Thay đổi cao độ nền đường nội bộ","Tuyến N2",1,1.5,"",-4],["3.1","DA005","Checklist phần thô XD1 – cột trục 5","Nhà xưởng 1",0,0,"",0],["3.2","DA004","Nghiệm thu móng cống hộp","Km0+450",-1,0,"Không đạt",-3],["1.5","DA002","Bàn giao mặt bằng đợt 2","Lô B",4,0,"Đạt",-30],["2.1","DA003","Lấy mẫu bê tông móng M1","",4,0,"Đạt",-20]];
+function seed(){const pj=P0.map(p=>({code:p[0],name:p[1],start:p[2],tmdt:p[3],bud:p[4],hd:p[5],nt:p[6],tt:p[7],fc:p[8],tasks:PH.map((h,i)=>{const ps=add(p[2],h[1]),pe=add(ps,h[2]),pr=p[9][i];return{n:h[0],ps,pe,p:pr,ae:pr==100?add(pe,p[10][i]||0):""}})}));
+const forms=F0.map((f,i)=>({id:`${f[0]}-${f[1]}-${String(i+1).padStart(3,"0")}`,bm:f[0],pj:f[1],title:f[2],loc:f[3],st:f[4],amt:f[5],res:f[6],std:"",note:"",v:1,by:"Minh",d:add("2026-11-16",f[7]),log:[]}));
+return{me:7,projects:pj,users:U0.map((u,i)=>({id:i,name:u[0],role:u[1],pj:u[2]})),forms,
+logs:[{pj:"DA001",d:"2026-11-15",w:"Nắng",crew:68,work:"Đổ bê tông sàn tầng 9, lắp cốp pha tầng 10.",issue:"Thiếu 1 máy đầm dùi.",ok:true},{pj:"DA003",d:"2026-11-15",w:"Mưa",crew:41,work:"Lắp đặt đường ống bể số 2.",issue:"",ok:false}],
+risks:[{id:1,pj:"DA001",ty:"Rủi ro",t:"Giá thép tăng, vượt dự toán phần thân",lv:"Cao",amt:0,ow:"Nguyễn Văn A",st:"Đang xử lý"},{id:2,pj:"DA004",ty:"Rủi ro",t:"Chậm giải phóng mặt bằng",lv:"Cao",amt:0,ow:"Phạm Thị D",st:"Chưa xử lý"},{id:3,pj:"DA004",ty:"Phát sinh",t:"Thay đổi cao độ nền tuyến N2",lv:"Trung bình",amt:1.5,ow:"Phạm Thị D",st:"Chưa xử lý"}]}}
+let S;try{S=JSON.parse(localStorage.getItem("pms2"))}catch(e){}S=S||seed();
+const save=()=>{try{localStorage.setItem("pms2",JSON.stringify(S))}catch(e){}},esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const me=()=>S.users[S.me]||S.users[0],can=(...r)=>r.includes(me().role),vis=c=>can("I","K")||me().pj.includes(c),VP=()=>S.projects.filter(p=>vis(p.code));
+function calc(p){let tot=0,pl=0,ac=0;p.tasks.forEach(t=>{const du=(new Date(t.pe)-new Date(t.ps))/D;tot+=du;pl+=du*cl(dd(t.ps)/du,0,1);ac+=du*t.p/100});
+const plan=pl/tot*100,act=ac/tot*100,gap=plan-act,over=p.fc-p.tmdt,st=(gap>10||over>0)?"R":(gap>4||p.fc>=.97*p.tmdt)?"Y":"G";
+return{plan,act,gap,over,st,late:p.tasks.filter(t=>(t.p<100&&dd(t.pe)>0)||(t.p==100&&t.ae>t.pe))}}
+const ST={R:"Đỏ",Y:"Vàng",G:"Xanh"},tstat=t=>t.p==100?(t.ae>t.pe?"Xong chậm":"Hoàn thành"):dd(t.pe)>0?"Quá hạn":dd(t.ps)>=0?"Đang làm":"Chưa bắt đầu";
+const bar=(a,b)=>`<div class="bar"><i style="width:${a}%"></i><u style="left:${b}%" title="Kế hoạch ${b.toFixed(0)}%"></u></div>`;
+const chain=f=>CAT[f.bm].ch,nS=f=>chain(f).length,wait=f=>f.st>=1&&f.st<=nS(f),lab=f=>f.st<0?"Bị từ chối":f.st==0?"Nháp":f.st>nS(f)?"Đã duyệt":"Chờ "+R[chain(f)[f.st-1]];
+const mine=f=>vis(f.pj)&&((f.st==0&&me().role=="E")||(wait(f)&&R[chain(f)[f.st-1]]==me().role));
+const step=f=>{const c=chain(f),ok=f.st>0;return`<div class="st"><span class="${ok||f.st>nS(f)?"dn":f.st==0?"cu":""}">Lập</span>${[...c].map((x,i)=>`<span class="${f.st>i+1?"dn":f.st==i+1?"cu":""}">${R[x]}</span>`).join("")}</div>`};
+const btns=f=>{if(f.st>nS(f))return`<button class="s" data-a="pr" data-i="${f.id}">In biên bản</button>`;if(!mine(f))return f.st<0&&me().role=="E"&&vis(f.pj)?`<button class="s" data-a="re" data-i="${f.id}">Lập lại</button>`:"<small>–</small>";
+return`<div class="row"><button data-a="ok" data-i="${f.id}">${f.st==0?"Gửi duyệt":f.st==nS(f)?"Phê duyệt":"Xác nhận"}</button>${f.st>0?`<button class="s" data-a="back" data-i="${f.id}">Bổ sung</button><button class="d" data-a="no" data-i="${f.id}">Từ chối</button>`:""}</div>`};
+function dash(){const P=VP(),C=P.map(p=>({p,c:calc(p)})),sum=k=>P.reduce((a,p)=>a+p[k],0),F=S.forms.filter(f=>vis(f.pj)),my=F.filter(mine),old=F.filter(f=>wait(f)&&dd(f.d)>3),al=[];
+C.forEach(({p,c})=>{if(c.over>0)al.push(["R",`${p.code}: dự báo hoàn thành ${p.fc} tỷ, vượt tổng mức ${p.tmdt} tỷ (${c.over} tỷ).`]);else if(p.fc>=.97*p.tmdt)al.push(["Y",`${p.code}: dự báo ${p.fc}/${p.tmdt} tỷ, sát tổng mức đầu tư.`]);
+c.late.forEach(t=>al.push([c.gap>10?"R":"Y",`${p.code}: "${t.n}" ${t.p==100?"hoàn thành chậm":"quá hạn "+dd(t.pe)+" ngày"} (hạn ${fmt(t.pe)}).`]))});
+old.forEach(f=>al.push(["Y",`${f.pj}: hồ sơ ${f.id} "${f.title}" ${lab(f).toLowerCase()} đã ${dd(f.d)} ngày.`]));
+S.risks.filter(r=>vis(r.pj)&&r.lv=="Cao"&&r.st!="Đã xử lý").forEach(r=>al.push(["R",`${r.pj}: rủi ro cao – ${r.t}.`]));
+const mx=Math.max(...P.map(p=>Math.max(p.tmdt,p.fc)),1);
+return`<h2>Tổng quan đầu tư</h2><div class="kp"><div class="k"><b>${P.length}</b><span>Dự án đang theo dõi</span></div><div class="k"><b>${sum("tmdt")} tỷ</b><span>Tổng mức đầu tư</span></div><div class="k"><b>${sum("tt")} tỷ</b><span>Đã thanh toán</span></div><div class="k"><b>${C.filter(x=>x.c.gap>4).length}</b><span>Dự án chậm tiến độ</span></div><div class="k"><b>${C.filter(x=>x.c.over>0).length}</b><span>Dự án vượt tổng mức</span></div><div class="k"><b>${my.length}</b><span>Hồ sơ chờ bạn xử lý</span></div></div>
+${my.length?`<h3>Việc cần bạn xử lý</h3><div class="box"><table>${my.slice(0,6).map(f=>`<tr><td><b>${f.pj}</b> ${esc(f.title)}<br><small>${f.bm} · ${CAT[f.bm].n}</small>${step(f)}<td>${btns(f)}</tr>`).join("")}</table></div>`:""}
+<div class="box"><table><tr><th>Dự án<th>Tình trạng<th>Tiến độ thực tế / kế hoạch<th>Dòng tiền (hợp đồng · nghiệm thu · thanh toán, vạch = dự báo)<th>Dự báo / tổng mức</tr>${C.map(({p,c})=>`<tr><td><a href="#proj:${p.code}"><b>${p.code}</b></a> ${esc(p.name)}<td><span class="dot ${c.st}"></span>${ST[c.st]}<td>${bar(c.act,c.plan)}<small>${c.act.toFixed(0)}% / ${c.plan.toFixed(0)}%</small><td><div class="bar"><i class="a" style="width:${p.hd/mx*100}%"></i><i class="b" style="width:${p.nt/mx*100}%"></i><i style="width:${p.tt/mx*100}%"></i><u style="left:${p.fc/mx*100}%"></u></div><small>${p.hd} · ${p.nt} · ${p.tt} tỷ</small><td>${p.fc} / ${p.tmdt} tỷ</tr>`).join("")}</table></div>
+<h3>Cảnh báo tự động</h3>${al.map(a=>`<div class="al ${a[0]}">${esc(a[1])}</div>`).join("")||"<small>Không có cảnh báo.</small>"}
+<small>Xanh: đúng tiến độ, trong ngân sách · Vàng: chậm trên 4 điểm % hoặc dự báo ≥97% tổng mức · Đỏ: chậm trên 10 điểm % hoặc vượt tổng mức.</small>`}
+function proj(code,tab){const P=VP();if(!P.length)return"<p>Bạn chưa được phân công dự án nào.</p>";const p=P.find(x=>x.code==code)||P[0],c=calc(p),tb=tab||"td",y0=new Date("2026-01-01"),pos=s=>cl((new Date(s)-y0)/D/365*100,0,100),ed=can("D","I","E"),fe=can("D","I","K");
+let body="";
+if(tb=="td")body=`<div class="kp"><div class="k"><b>${c.act.toFixed(0)}%</b><span>Thực tế (kế hoạch ${c.plan.toFixed(0)}%)</span></div><div class="k"><b>${fmt(p.tasks[5].pe)}</b><span>Hạn bàn giao</span></div><div class="k"><b>${c.late.length}</b><span>Hạng mục chậm</span></div></div>
+<div class="box"><b>Gantt</b> <small>thanh trên: kế hoạch · thanh dưới: thực tế (đỏ = chậm) · vạch đỏ: hôm nay</small><div class="gt"><div class="gr"><b>Hạng mục</b><div class="row" style="gap:0">${[...Array(12)].map((_,i)=>`<small style="width:8.333%">T${i+1}</small>`).join("")}</div></div>
+${p.tasks.map((t,i)=>{const e=t.ae||add(t.ps,(new Date(t.pe)-new Date(t.ps))/D*t.p/100);return`<div class="gr"><div>${esc(t.n)}<br><small>${tstat(t)}</small></div><div class="gb"><i style="left:${pos(t.ps)}%;width:${pos(t.pe)-pos(t.ps)}%"></i>${t.p>0?`<em class="${t.ae>t.pe||(t.p<100&&dd(t.pe)>0)?"L":""}" style="left:${pos(t.ps)}%;width:${Math.max(.5,pos(t.ae||(t.p<100?iso(TODAY):e))-pos(t.ps))}%"></em>`:""}${i==0?`<div class="td" style="left:${pos(iso(TODAY))}%"></div>`:""}</div></div>`}).join("")}</div></div>
+<div class="box"><table><tr><th>Hạng mục<th>Kế hoạch<th>Hoàn thành thực tế<th>% hoàn thành<th>Trạng thái</tr>${p.tasks.map((t,i)=>`<tr><td>${esc(t.n)}<td>${fmt(t.ps)} – ${fmt(t.pe)}<td>${t.ae?fmt(t.ae):"–"}<td><input type="number" min="0" max="100" value="${t.p}" data-t="${i}" ${ed?"":"disabled"} style="width:76px"><td>${tstat(t)}</tr>`).join("")}</table></div>`;
+if(tb=="tc"){const ph=S.risks.filter(r=>r.pj==p.code&&r.ty=="Phát sinh").reduce((a,r)=>a+r.amt,0);body=`<div class="kp"><div class="k"><b style="color:var(--${c.over>0?"r":"g"})">${p.fc} tỷ</b><span>Dự báo hoàn thành ${c.over>0?"· vượt "+c.over+" tỷ":"· trong tổng mức"}</span></div><div class="k"><b>${(p.tt/p.tmdt*100).toFixed(0)}%</b><span>Đã thanh toán / tổng mức</span></div><div class="k"><b>${ph} tỷ</b><span>Phát sinh đang ghi nhận</span></div></div>
+<div class="box"><div class="row">${[["tmdt","Tổng mức đầu tư"],["bud","Ngân sách xây dựng"],["hd","Giá trị hợp đồng"],["nt","Giá trị nghiệm thu"],["tt","Đã thanh toán"],["fc","Dự báo hoàn thành"]].map(f=>`<label><small>${f[1]} (tỷ)</small><br><input type="number" value="${p[f[0]]}" data-f="${f[0]}" ${fe?"":"disabled"} style="width:120px"></label>`).join("")}</div><small>Đổi số liệu, Tổng quan và cảnh báo đổi theo ngay.</small></div>`}
+if(tb=="hs"){const F=S.forms.filter(f=>f.pj==p.code),rows=GR.map((g,gi)=>{if(!g)return"";const f=F.filter(x=>CAT[x.bm].g==gi),a=f.filter(x=>x.st>nS(x)).length,w=f.filter(wait).length+f.filter(x=>x.st==0).length,r=f.filter(x=>x.st<0).length;
+return`<tr><td>${g}<td><span class="hm G">${a}</span><td><span class="hm Y">${w}</span><td><span class="hm ${r?"R":""}">${r}</span><td>${f.length?bar(a/f.length*100,100):"<small>Chưa có hồ sơ</small>"}</tr>`}).join("");
+body=`<div class="box"><table><tr><th>Nhóm hồ sơ (theo PL02)<th>Đã duyệt<th>Đang xử lý<th>Từ chối<th>Hoàn thành</tr>${rows}</table></div><div class="box"><table>${F.map(f=>`<tr><td><b>${f.id}</b><br><small>${CAT[f.bm].n}</small><td>${esc(f.title)}<br><small>${esc(f.loc)}</small><td><span class="tag ${f.st>nS(f)?"G":f.st<0?"R":""}">${lab(f)}</span></tr>`).join("")||"<tr><td><small>Chưa có hồ sơ.</small></tr>"}</table></div>`}
+return`<div class="row"><h2 style="margin:0">Dự án</h2><select id="ps">${P.map(x=>`<option value="${x.code}" ${x==p?"selected":""}>${x.code} – ${esc(x.name)}</option>`).join("")}</select><span class="tag ${c.st}">${ST[c.st]}</span></div>
+<div class="tabs">${[["td","Tiến độ"],["tc","Tài chính"],["hs","Hồ sơ nghiệm thu"]].map(t=>`<a href="#proj:${p.code}:${t[0]}" class="${t[0]==tb?"on":""}">${t[1]}</a>`).join("")}</div>${body}`}
+const FL={pj:"",s:""};
+function forms(){const P=VP(),E=me().role=="E";let L=S.forms.filter(f=>vis(f.pj)&&(!FL.pj||f.pj==FL.pj)&&(!FL.s||(FL.s=="mine"?mine(f):FL.s=="run"?(wait(f)||f.st==0):FL.s=="ok"?f.st>nS(f):f.st<0)));
+const opt=GR.map((g,gi)=>g?`<optgroup label="${gi}. ${g}">${Object.keys(CAT).filter(k=>CAT[k].g==gi).map(k=>`<option value="${k}">${k} – ${CAT[k].n}</option>`).join("")}</optgroup>`:"").join("");
+return`<h2>Hồ sơ nghiệm thu &amp; phê duyệt</h2><div class="g2"><div class="box"><h3 style="margin-top:0">Lập hồ sơ mới</h3>${E?`<div class="fm"><label>Biểu mẫu (PL02)<select id="fb">${opt}</select></label><div class="two"><label>Dự án<select id="fp">${P.map(p=>`<option value="${p.code}">${p.code} – ${esc(p.name)}</option>`).join("")}</select></label><label>Vị trí / hạng mục<input id="fl"></label></div><label>Nội dung, công việc nghiệm thu<input id="ft"></label><div class="two"><label>Kết quả<select id="fr"><option value="">–</option><option>Đạt</option><option>Đạt có điều kiện</option><option>Không đạt</option></select></label><label>Giá trị (tỷ, nếu có)<input id="fa" type="number" value="0"></label></div><label>Tiêu chuẩn áp dụng<input id="fd" placeholder="Theo Quyển tiêu chuẩn áp dụng"></label><button data-a="new">Lưu nháp</button></div>`:`<small>Chỉ Kỹ sư hiện trường lập hồ sơ. Đổi sang tài khoản “Minh” để thử.</small>`}</div>
+<div class="box"><h3 style="margin-top:0">Quy trình theo từng biểu mẫu</h3><small>Mỗi biểu mẫu có chuỗi duyệt riêng, hiện dưới dạng các chặng màu: xanh đã qua, vàng đang chờ. Ví dụ phiếu yêu cầu nghiệm thu: Giám sát. Biên bản nghiệm thu: Giám sát → GĐ dự án. Hoàn thành hạng mục, thay đổi thiết kế: thêm GĐ đầu tư. Đề nghị thanh toán: thêm Kế toán.</small></div></div>
+<div class="row" style="margin-bottom:8px"><select id="fx"><option value="">Tất cả dự án</option>${P.map(p=>`<option ${FL.pj==p.code?"selected":""}>${p.code}</option>`).join("")}</select><select id="fy">${[["","Mọi trạng thái"],["mine","Chờ tôi xử lý"],["run","Đang xử lý"],["ok","Đã duyệt"],["no","Bị từ chối"]].map(o=>`<option value="${o[0]}" ${FL.s==o[0]?"selected":""}>${o[1]}</option>`).join("")}</select><small>${L.length} hồ sơ</small></div>
+<div class="box"><table><tr><th>Mã hồ sơ<th>Nội dung<th>Trạng thái<th>Thao tác</tr>${L.map(f=>`<tr><td><b>${f.id}</b> <small>v${f.v}</small><br><small>${f.bm} · ${esc(CAT[f.bm].n)}</small><td>${esc(f.title)}<br><small>${esc(f.loc)}${f.res?" · "+f.res:""}${f.amt?" · "+f.amt+" tỷ":""}${f.std?" · TC: "+esc(f.std):""}</small>${step(f)}${f.log.length?`<small>${f.log.map(l=>esc(l)).join(" → ")}</small>`:""}<td><span class="tag ${f.st>nS(f)?"G":f.st<0?"R":""}">${lab(f)}</span><br><small>${fmt(f.d)}</small><td>${btns(f)}</tr>`).join("")||"<tr><td><small>Không có hồ sơ phù hợp.</small></tr>"}</table></div>`}
+function logv(){const P=VP(),L=S.logs.filter(l=>vis(l.pj));return`<h2>Nhật ký thi công <small>(Mẫu số 8)</small></h2>${can("E")?`<div class="box"><div class="row"><select id="lp">${P.map(p=>`<option>${p.code}</option>`).join("")}</select><input id="ld" type="date" value="${iso(TODAY)}"><select id="lw"><option>Nắng</option><option>Mưa</option><option>Nhiều mây</option></select><input id="lc" type="number" placeholder="Nhân lực" style="width:100px"><input id="lk" placeholder="Công việc đã làm" style="flex:2;min-width:200px"><input id="li" placeholder="Vướng mắc, an toàn" style="flex:1;min-width:150px"><button data-a="lg">Ghi nhật ký</button></div></div>`:""}
+<div class="box"><table><tr><th>Ngày<th>Dự án<th>Thời tiết · nhân lực<th>Công việc<th>Vướng mắc<th>Giám sát</tr>${L.map(l=>`<tr><td>${fmt(l.d)}<td>${l.pj}<td>${l.w} · ${l.crew}<td>${esc(l.work)}<td>${esc(l.issue)||"–"}<td>${l.ok?'<span class="tag G">Đã xác nhận</span>':can("G")?`<button data-a="lok" data-i="${S.logs.indexOf(l)}">Xác nhận</button>`:'<span class="tag Y">Chờ xác nhận</span>'}</tr>`).join("")||"<tr><td><small>Chưa có nhật ký.</small></tr>"}</table></div>`}
+function risk(){const P=VP(),L=S.risks.filter(r=>vis(r.pj)),ok=can("D","I");return`<h2>Rủi ro &amp; phát sinh</h2><div class="box"><table><tr><th>Dự án<th>Loại<th>Nội dung<th>Mức<th>Giá trị<th>Phụ trách<th>Trạng thái</tr>${L.map(r=>`<tr><td>${r.pj}<td>${r.ty}<td>${esc(r.t)}<td><span class="tag ${r.lv=="Cao"?"R":r.lv=="Trung bình"?"Y":"G"}">${r.lv}</span><td>${r.amt?r.amt+" tỷ":"–"}<td>${esc(r.ow)}<td>${r.st=="Đã xử lý"?r.st:ok?`<button class="s" data-a="rk" data-i="${r.id}">Đánh dấu đã xử lý</button>`:r.st}</tr>`).join("")||"<tr><td><small>Chưa có.</small></tr>"}</table></div>
+<div class="box"><div class="row"><select id="rp">${P.map(p=>`<option>${p.code}</option>`).join("")}</select><select id="ry"><option>Rủi ro</option><option>Phát sinh</option></select><input id="rt" placeholder="Nội dung" style="flex:1;min-width:180px"><select id="rl"><option>Cao</option><option>Trung bình</option><option>Thấp</option></select><input id="rm" type="number" placeholder="Giá trị (tỷ)" style="width:110px"><button data-a="ra">Thêm</button></div></div>`}
+function users(){const ad=can("I");return`<h2>Người dùng &amp; phân quyền <small>(${S.users.length} tài khoản mẫu, hệ thống thật dự kiến ~30)</small></h2><div class="box"><table><tr><th>Họ tên<th>Vai trò<th>Dự án được truy cập</tr>${S.users.map(u=>`<tr><td>${esc(u.name)}<td>${R[u.role]}<td>${u.role=="I"?"Tất cả":u.role=="K"?"Tất cả (chỉ tài chính)":u.pj.join(", ")||"–"}</tr>`).join("")}</table></div>
+${ad?`<div class="box"><div class="row"><input id="un" placeholder="Họ tên"><select id="ur">${Object.keys(R).map(k=>`<option value="${k}">${R[k]}</option>`).join("")}</select><input id="up" placeholder="Dự án, vd DA001,DA002"><button data-a="ua">Thêm người dùng</button></div></div>`:"<small>Chỉ Giám đốc đầu tư thêm được người dùng.</small>"}
+<div class="box"><table><tr><th>Quyền<th>Kỹ sư<th>Giám sát<th>GĐ dự án<th>Kế toán<th>GĐ đầu tư</tr>${[["Xem toàn bộ dự án","","","","✓","✓"],["Lập hồ sơ, nhật ký","✓","","","",""],["Kiểm tra, xác nhận nhật ký","","✓","","",""],["Cập nhật tiến độ","✓","","✓","","✓"],["Sửa số liệu tài chính","","","✓","✓","✓"],["Phê duyệt cuối","","","✓","✓","✓"]].map(r=>`<tr>${r.map((c,i)=>`<td>${c}`).join("")}</tr>`).join("")}</table><small>Quyền phê duyệt cuối tùy từng biểu mẫu. Ngoài GĐ đầu tư, mỗi người chỉ thấy dự án được phân công.</small></div><button class="s" data-a="rs">Đặt lại dữ liệu mẫu</button>`}
+const app=document.getElementById("app"),sel=document.getElementById("me");
+function go(){sel.innerHTML=S.users.map(u=>`<option value="${u.id}" ${u.id==S.me?"selected":""}>${esc(u.name)} – ${R[u.role]}</option>`).join("");
+const[v,a,b]=(location.hash.slice(1)||"dash").split(":");document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.getAttribute("href")=="#"+v));
+app.innerHTML=v=="proj"?proj(a,b):v=="forms"?forms():v=="log"?logv():v=="risk"?risk():v=="users"?users():dash()}
+const q=s=>document.querySelector(s),push=(f,t)=>{f.log.push(`${R[me().role]}: ${t}`);f.d=iso(TODAY)};
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,f=S.forms.find(x=>x.id==b.dataset.i);if(a=="pr"){prn(f);return}
+if(a=="ok"){if(f.st>0){f.sg=f.sg||{};f.sg[chain(f)[f.st-1]]={n:me().name,d:iso(TODAY)}}push(f,f.st==0?"gửi duyệt":f.st==nS(f)?"phê duyệt":"xác nhận");f.st++}
+if(a=="back"){push(f,"yêu cầu bổ sung");f.st=0;f.sg={}}if(a=="no"){push(f,"từ chối");f.st=-1}if(a=="re"){f.v++;f.st=0;f.sg={};push(f,"lập lại")}
+if(a=="new"){const t=q("#ft").value.trim();if(!t){q("#ft").focus();return}const bm=q("#fb").value,pj=q("#fp").value,n=S.forms.filter(x=>x.pj==pj).length+1;
+S.forms.unshift({id:`${bm}-${pj}-${String(n).padStart(3,"0")}`,bm,pj,title:t,loc:q("#fl").value,res:q("#fr").value,amt:+q("#fa").value||0,std:q("#fd").value,note:"",v:1,st:0,by:me().name,d:iso(TODAY),log:[]})}
+if(a=="lg"){const w=q("#lk").value.trim();if(!w)return;S.logs.unshift({pj:q("#lp").value,d:q("#ld").value,w:q("#lw").value,crew:+q("#lc").value||0,work:w,issue:q("#li").value,ok:false})}
+if(a=="lok")S.logs[b.dataset.i].ok=true;
+if(a=="ra"){const t=q("#rt").value.trim();if(!t)return;S.risks.push({id:Date.now(),pj:q("#rp").value,ty:q("#ry").value,t,lv:q("#rl").value,amt:+q("#rm").value||0,ow:me().name,st:"Chưa xử lý"})}
+if(a=="rk")S.risks.find(r=>r.id==b.dataset.i).st="Đã xử lý";
+if(a=="ua"){const n=q("#un").value.trim();if(!n)return;S.users.push({id:S.users.length,name:n,role:q("#ur").value,pj:q("#up").value.split(",").map(x=>x.trim().toUpperCase()).filter(Boolean)})}
+if(a=="rs"){S=seed()}save();go()});
+app.addEventListener("change",e=>{const i=e.target,c=(location.hash.split(":")[1])||VP()[0]?.code;
+if(i.id=="ps"){location.hash="proj:"+i.value+":"+(location.hash.split(":")[2]||"td");return}
+if(i.id=="fx"){FL.pj=i.value;go();return}if(i.id=="fy"){FL.s=i.value;go();return}
+const p=S.projects.find(x=>x.code==(q("#ps")?q("#ps").value:c));
+if(i.dataset.t!==undefined){const t=p.tasks[i.dataset.t];t.p=cl(+i.value||0,0,100);t.ae=t.p==100?(t.ae||iso(TODAY)):"";save();go()}
+if(i.dataset.f){p[i.dataset.f]=+i.value||0;save();go()}});
+const pv=document.getElementById("pv");
+function prn(f){if(!f||f.st<=nS(f))return;const p=S.projects.find(x=>x.code==f.pj)||{},sg=f.sg||{},rw=(a,b)=>`<tr><td class="l">${a}<td>${b||"&nbsp;"}</tr>`,cell=(r,n,d)=>`<td class="sg"><b>${r}</b><br><i>(Ký, ghi rõ họ tên)</i><div class="sl"></div>${esc(n||"")}<br><small>${n&&d?fmt(d):""}</small>`;
+pv.innerHTML=`<div class="noprint"><button data-p="1">In / Lưu PDF</button> <button class="s" data-p="0">Đóng</button></div><div class="pg"><div class="c"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b>Độc lập – Tự do – Hạnh phúc</b></div><h2>${esc(CAT[f.bm].n.toUpperCase())}</h2><div class="c">Mã hồ sơ: ${f.id} · Biểu mẫu ${f.bm} · Phiên bản ${f.v}</div><table>${rw("Dự án",esc(f.pj+" – "+(p.name||"")))}${rw("Vị trí / hạng mục",esc(f.loc))}${rw("Nội dung nghiệm thu",esc(f.title))}${rw("Tiêu chuẩn áp dụng",esc(f.std))}${rw("Giá trị (tỷ đồng)",f.amt||"")}${rw("Kết luận",esc(f.res))}</table><b>Quá trình phê duyệt</b><ul>${f.log.map(l=>`<li>${esc(l)}`).join("")||"<li>Đã phê duyệt đầy đủ các cấp."}</ul><table><tr>${cell("Người lập",f.by)}${chain(f).split("").map(k=>cell(R[k],(sg[k]||{}).n,(sg[k]||{}).d)).join("")}</tr></table><small>In từ hệ thống PMS ngày ${fmt(iso(TODAY))}. Biên bản chỉ có giá trị sau khi ký theo quy định.</small></div>`;pv.hidden=false}
+pv.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;if(b.dataset.p=="1"){try{window.print()}catch(x){alert("Trình duyệt chặn in. Mở trang ở tab mới rồi nhấn Ctrl+P.")}}else pv.hidden=true});
+sel.onchange=()=>{S.me=+sel.value;save();go()};addEventListener("hashchange",go);go();
+</script>
+</body>
+</html>
